@@ -1,5 +1,8 @@
 import torch
 import torch.nn as nn
+
+# 기본 장치 지정하기 - torch.set_default_device
+
 device = 'cuda' if torch.cuda.is_available() else 'cpu'
 
 # Pytorch 2.0부터 사용 가능

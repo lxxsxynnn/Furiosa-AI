@@ -3,6 +3,8 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 
+# 선형회귀 훈련 루프 직접 쓰기 - nn.Linear, MSELoss, SGD
+
 # 1. 데이터
 x = np.array([1, 2, 3])
 y = np.array([1, 2, 3])
@@ -35,10 +37,11 @@ model = nn.Linear(1, 1) # (input, output)
 # 3. 컴파일, 훈련
 # model.compile(loss='mse', optimizer='adam')
 criterion = nn.MSELoss()                                # loss = 'mse'에 해당
-# optimizer = optim.Adam(model.parameters(), lr=0.01)   # optimizer='adam'에 해당
-optimizer = optim.SGD(model.parameters(), lr=0.01)
+# optimizer = optim.Adam(model.parameters(), lr=0.009)   # optimizer='adam'에 해당
+optimizer = optim.SGD(model.parameters(), lr=0.0099)
 
 def train(model, criterion, optimizer, x, y):
+    # model.train()     # 훈련 모드(default)
     optimizer.zero_grad()
 
     hypothesis = model(x)   # 예측값
@@ -52,7 +55,25 @@ def train(model, criterion, optimizer, x, y):
 
     return loss.item()  # loss만 return하면 뒤에 자료형까지 같이 반환
 
-epochs = 100
+epochs = 1000
 for epoch in range(1, epochs + 1):
     loss = train(model, criterion, optimizer, x, y)
     print("epoch: {}, loss: {}".format(epoch, loss))
+
+# 4. 평가, 예측
+# loss = model.evaludate(x, y)
+def evaluate(model, criterion, x, y):   # 추론 부분엔 가중치 갱신이 필요없음 - 순전파만(optimizer는 파라미터에 넣지 않음)
+    model.eval()    # 평가 모드(Dropout, BatchNormalization 배제)
+
+    with torch.no_grad():
+        y_predict = model(x)
+        loss2 = criterion(y, y_predict)
+
+    return loss2.item()
+
+final_loss = evaluate(model, criterion, x, y)
+print('Final Loss: ', final_loss)
+
+result = model(torch.Tensor([[4]]))     # Final Loss:  0.0001886005629785359
+print('Predict of 4: ', result)         # Predict of 4:  tensor([[4.0275]], grad_fn=<AddmmBackward0>)
+print('Predict of 4: ', result.item())  # Predict of 4:  4.0275421142578125

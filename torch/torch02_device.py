@@ -1,5 +1,7 @@
 import torch
 
+# 텐서를 GPU에 올리기 - .cuda()
+
 a = torch.tensor([1., 2., 3.]).cuda()
 b = torch.tensor([4., 5., 6.]).cuda()
 

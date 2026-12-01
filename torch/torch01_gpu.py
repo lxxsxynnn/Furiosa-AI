@@ -1,5 +1,7 @@
 import torch
 
+# 토치가 GPU를 잡았는지 확인하기 - 버전, 장치 이름, 메모리
+
 print('torch version: ', torch.__version__)
 
 cuda_available = torch.cuda.is_available()
