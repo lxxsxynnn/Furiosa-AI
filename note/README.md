@@ -71,6 +71,7 @@ Keras 딥러닝 학습 노트. 날짜별 노트북 한 개 + 그날 실습한 �
 | [day57 NPU](day57_1123_npu.ipynb) | 11/23 | Agent(`create_agent`·`messages`·도구 실행과 재투입까지 반복), 메시지 흐름(`HumanMessage`·`AIMessage`·`ToolMessage`), `system_prompt`, `config`(`recursion_limit`), 도구 실행 중 오류, 반복 입력(`while`·`input`) | `furiosa/furiosa2/f35_agent1.py` ~ `f39_agent_project.py` |
 | [day58 ML](day58_1124_ml.ipynb) | 11/24 | 앙상블(배깅·보팅·부스팅), 배깅(`BaggingClassifier`·`bootstrap`·`max_samples`·RandomForest와의 차이), 보팅(`VotingClassifier`·`estimators`), 하드 보팅과 소프트 보팅, 스태킹(예측값을 컬럼으로 모아 새 데이터셋), `StackingClassifier`·`StackingRegressor`(`cv`로 컬럼 만들기) | `ml/m12_Bagging01_california.py` ~ `m15_Stacking03_cancer.py` |
 | [day59 ML](day59_1125_ml.ipynb) | 11/25 | 모델 저장·불러오기(joblib·pickle·`save_model`), 파라미터 묶어 넘기기(`**`·`set_params`), 조기 종료(`early_stopping_rounds`·`eval_set`·`best_iteration`), 상관계수(`df.corr()`·히트맵·직선 관계만 봄) | `ml/m16_joblib1_save.py` ~ `m19_correlation_coefficient3.py` |
+| [day62 토치](day62_1130_torch.ipynb) | 11/30 | 토치용 WSL 배포판(`wsl --install Ubuntu-24.04 --name`·VS Code 원격 연결), 설치 순서(apt → miniconda → `conda create` → `pip3 install torch torchvision`), CUDA 툴킷과 libcuda 충돌(세그폴트로 종료), 장치 지정(`.cuda()`·`set_default_device`·`.device`), 텐서 변환(`FloatTensor`·`unsqueeze`), 선형회귀 훈련 루프(`nn.Linear`·`MSELoss`·`SGD`·`zero_grad`→`backward`→`step`) | `torch/torch01_gpu.py` ~ `torch04_1.py` |
 
 ## 참조 문서
 

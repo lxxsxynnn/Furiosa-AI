@@ -8,7 +8,7 @@
 
 **NPU** · [WSL·원격 접속](#wsl원격-접속) · [양자화·로컬 LLM](#양자화로컬-llm) · [NPU 서빙](#npu-서빙)
 
-**그 밖에** · [머신러닝](#머신러닝) · [파이썬·넘파이·판다스](#파이썬넘파이판다스) · [환경·저장](#환경저장)
+**그 밖에** · [머신러닝](#머신러닝) · [파이토치](#파이토치) · [파이썬·넘파이·판다스](#파이썬넘파이판다스) · [환경·저장](#환경저장)
 
 날짜별 목록과 작성 규칙은 [README](README.md)에 있습니다
 
@@ -457,6 +457,9 @@
 #### GPU 환경
 - GPU 환경 구축 — 드라이버·CUDA·cuDNN·numpy 버전 조합, `nvidia-smi`·`nvcc -V` — [day12 §1](day12_0915_keras.ipynb)
 - CPU·GPU 실행 시간 비교 — 작은 Dense 모델은 CPU가 빠른 경우가 많음 — [day12 §2](day12_0915_keras.ipynb)
+- WSL에서 GPU 확인 — 리눅스용 드라이버를 따로 깔지 않고 윈도우 드라이버가 배포판 안으로 그대로 보임, `nvidia-smi`의 `CUDA Version`은 드라이버가 받아줄 수 있는 최대 버전 — [day62 토치 §3](day62_1130_torch.ipynb)
+- 토치 버전 표기 — `2.15.0+cu132`의 `+cu132`가 같이 받은 CUDA 런타임 버전·`+cpu`면 GPU를 못 씀, GPU를 잡았는지는 `torch.cuda.is_available()`로 따로 봄 — [day62 토치 §3](day62_1130_torch.ipynb)
+- CUDA 툴킷과 libcuda 충돌 — apt 툴킷이 `libcuda.so.1`을 따로 깔아 토치가 세그폴트로 종료됨, `apt purge nvidia-cuda-toolkit`으로 해결 — [day62 토치 §2 cf)](day62_1130_torch.ipynb)
 
 #### 모델·가중치 저장
 - `model.save()` / `load_model()` — `.keras` 포맷 — [day10 §5](day10_0911_keras.ipynb)
@@ -582,6 +585,12 @@
 - 상관계수 — `df.corr()`로 -1~1, 대각선은 1, `sns.heatmap(annot=True, square=True, cbar=True)`, 직선 관계만 봐서 곡선 관계는 0에 가깝게 나옴 — [day59 ML §3](day59_1125_ml.ipynb)
 - 데이터프레임 저장 — 모델과 같은 방식으로 `joblib.dump(df, 경로)`, `df['Target'] = y`로 붙이면 y와의 상관계수까지 한 표에서 봄 — [day59 ML §3 cf)](day59_1125_ml.ipynb)
 
+### 파이토치
+
+- 장치 지정 — `.cuda()`로 텐서를 GPU에 올림, `torch.set_default_device`(2.0부터)로 기본 장치 지정, `.device`로 확인, 장치가 다른 텐서끼리는 연산되지 않음 — [day62 토치 §4](day62_1130_torch.ipynb)
+- 텐서 변환과 모양 — `torch.FloatTensor(x)`·`torch.tensor(x, dtype=torch.float32)`, `unsqueeze(1)`로 `(3,)`을 `(3, 1)`로, `nn.Linear`는 `(N, 특성)` 2차원을 받음 — [day62 토치 §5](day62_1130_torch.ipynb)
+- 훈련 루프 — `nn.Linear`·`nn.MSELoss`·`optim.SGD`, epoch마다 `zero_grad` → `backward` → `step`을 직접 호출, `loss.item()`으로 값만 꺼냄 — [day62 토치 §6](day62_1130_torch.ipynb)
+- 케라스와 달라지는 자리 — `nn.Linear(입력, 출력)`과 `Dense(출력, input_dim)`의 순서가 반대, `compile` 없이 loss·optimizer를 따로 만들어 훈련 함수에서 씀 — [day62 토치 §6 cf)](day62_1130_torch.ipynb)
 ### WSL·원격 접속
 
 - WSL 배포판 — `wsl --install -d <배포판> --name <이름>`, `wsl -l -v`로 목록·`*`가 기본, `wsl -d <이름>`으로 접속, 긴 옵션은 `-` 두 개 — [day41 NPU §1](day41_1030_npu.ipynb)
@@ -598,6 +607,9 @@
 - 윈도우에서 바로 접속 — `.ssh/config`에 `Host`·`HostName`·`User`·`Port`·`IdentityFile`·`IdentitiesOnly`, 키 권한은 `icacls`로 좁힘, `known_hosts`는 WSL과 따로 — [day41 NPU §9](day41_1030_npu.ipynb)
 - VS Code 원격 폴더 — `Remote - SSH` 확장 + `Ctrl + Shift + P` → `Connect to Host` → `Open Folder`, 적는 경로는 서버 쪽 — [day41 NPU §9 cf)](day41_1030_npu.ipynb)
 - 미니콘다와 아나콘다 — 기능 차이는 작고 아나콘다는 패키지가 미리 깔려 있음, 큰 조직은 아나콘다에 유료 라이선스가 필요해 미니콘다를 씀 — [day41 NPU §7 cf)](day41_1030_npu.ipynb)
+- 용도별 배포판 — `wsl --install Ubuntu-24.04 --name torch2611`, 배포판마다 홈과 패키지가 따로라 파이썬·CUDA 버전이 섞이지 않음 — [day62 토치 §1](day62_1130_torch.ipynb)
+- 토치 설치 순서 — `apt update`/`upgrade` → `build-essential` → miniconda → `conda create` → `pip3 install torch torchvision` — [day62 토치 §2](day62_1130_torch.ipynb)
+- VS Code WSL 연결 — `Open a Remote Window` → `WSL` → `Connect to WSL using Distro...`, 처음 연결할 때 배포판 안에 서버를 설치하고 확장도 양쪽이 따로 — [day62 토치 §1-2](day62_1130_torch.ipynb)
 
 ### 양자화·로컬 LLM
 
