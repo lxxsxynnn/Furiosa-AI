@@ -459,6 +459,7 @@
 - CPU·GPU 실행 시간 비교 — 작은 Dense 모델은 CPU가 빠른 경우가 많음 — [day12 §2](day12_0915_keras.ipynb)
 - WSL에서 GPU 확인 — 리눅스용 드라이버를 따로 깔지 않고 윈도우 드라이버가 배포판 안으로 그대로 보임, `nvidia-smi`의 `CUDA Version`은 드라이버가 받아줄 수 있는 최대 버전 — [day62 토치 §3](day62_1130_torch.ipynb)
 - 토치 버전 표기 — `2.15.0+cu132`의 `+cu132`가 같이 받은 CUDA 런타임 버전·`+cpu`면 GPU를 못 씀, GPU를 잡았는지는 `torch.cuda.is_available()`로 따로 봄 — [day62 토치 §3](day62_1130_torch.ipynb)
+- CUDA 라인 지정 — `pip install torch --index-url https://download.pytorch.org/whl/cu132`, 주소 끝의 `cu132`가 CUDA 13.2 — [day63 토치 §1](day63_1201_torch.ipynb)
 - CUDA 툴킷과 libcuda 충돌 — apt 툴킷이 `libcuda.so.1`을 따로 깔아 토치가 세그폴트로 종료됨, `apt purge nvidia-cuda-toolkit`으로 해결 — [day62 토치 §2 cf)](day62_1130_torch.ipynb)
 
 #### 모델·가중치 저장
@@ -590,6 +591,15 @@
 - 장치 지정 — `.cuda()`로 텐서를 GPU에 올림, `torch.set_default_device`(2.0부터)로 기본 장치 지정, `.device`로 확인, 장치가 다른 텐서끼리는 연산되지 않음 — [day62 토치 §4](day62_1130_torch.ipynb)
 - 텐서 변환과 모양 — `torch.FloatTensor(x)`·`torch.tensor(x, dtype=torch.float32)`, `unsqueeze(1)`로 `(3,)`을 `(3, 1)`로, `nn.Linear`는 `(N, 특성)` 2차원을 받음 — [day62 토치 §5](day62_1130_torch.ipynb)
 - 훈련 루프 — `nn.Linear`·`nn.MSELoss`·`optim.SGD`, epoch마다 `zero_grad` → `backward` → `step`을 직접 호출, `loss.item()`으로 값만 꺼냄 — [day62 토치 §6](day62_1130_torch.ipynb)
+- 기울기가 쌓이는 곳 — `backward()`가 파라미터의 `.grad`에 더하고 `step()`이 그걸 읽어 갱신, 덮어쓰지 않으므로 지난 호출 값이 남음 — [day63 토치 §2-1](day63_1201_torch.ipynb)
+- 누적하는 이유 — `G = G_new`(텐서플로)와 `G += G_new`(토치), 배치마다 초기화하면 마지막 배치 기울기만 남음, 쌓인 채로 두면 gradient exploding — [day63 토치 §2-2](day63_1201_torch.ipynb)
+- `zero_grad` — 쌓인 `.grad`를 비움, `set_to_none=True`가 기본이라 `None`으로 되돌림, `backward()` 앞에만 있으면 되고 훈련 함수 맨 위가 관례 — [day63 토치 §2-3](day63_1201_torch.ipynb)
+- 누적을 일부러 쓰는 경우 — 메모리가 모자라면 작은 배치로 `backward()`만 여러 번 부르고 마지막에 `step()` 한 번, 큰 배치 한 번과 같은 효과 — [day63 토치 §2 cf)](day63_1201_torch.ipynb)
+- 평가와 추론 — `model.eval()`로 모드 전환하고 `torch.no_grad()`로 기울기 계산을 막음, 평가 함수에는 `optimizer`를 넘기지 않음 — [day63 토치 §3](day63_1201_torch.ipynb)
+- `grad_fn` — `no_grad()` 밖에서 예측하면 결과에 `grad_fn=<AddmmBackward0>`이 붙어 그래프가 달려 있음을 알림 — [day63 토치 §3](day63_1201_torch.ipynb)
+- 손실 함수 인자 순서 — `criterion(예측, 정답)`이 관례, MSE는 바꿔도 같지만 크로스 엔트로피는 결과가 달라짐 — [day63 토치 §3 cf)](day63_1201_torch.ipynb)
+- 장치 옮기기 — `torch.device('cuda' if ... else 'cpu')`로 정하고 `텐서.to(DEVICE)`·`모델.to(DEVICE)`로 보냄, `.cuda()`와 달리 CPU 환경에서도 같은 코드가 돌아감 — [day63 토치 §4](day63_1201_torch.ipynb)
+- 장치가 섞일 때 — `Expected all tensors to be on the same device`, `mat1`이 입력·`other tensors`가 가중치, `model(텐서).to(DEVICE)`는 결과만 옮기므로 입력이 CPU에 남음 — [day63 토치 §4 cf)](day63_1201_torch.ipynb)
 - 케라스와 달라지는 자리 — `nn.Linear(입력, 출력)`과 `Dense(출력, input_dim)`의 순서가 반대, `compile` 없이 loss·optimizer를 따로 만들어 훈련 함수에서 씀 — [day62 토치 §6 cf)](day62_1130_torch.ipynb)
 ### WSL·원격 접속
 

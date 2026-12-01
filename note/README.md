@@ -72,6 +72,7 @@ Keras 딥러닝 학습 노트. 날짜별 노트북 한 개 + 그날 실습한 �
 | [day58 ML](day58_1124_ml.ipynb) | 11/24 | 앙상블(배깅·보팅·부스팅), 배깅(`BaggingClassifier`·`bootstrap`·`max_samples`·RandomForest와의 차이), 보팅(`VotingClassifier`·`estimators`), 하드 보팅과 소프트 보팅, 스태킹(예측값을 컬럼으로 모아 새 데이터셋), `StackingClassifier`·`StackingRegressor`(`cv`로 컬럼 만들기) | `ml/m12_Bagging01_california.py` ~ `m15_Stacking03_cancer.py` |
 | [day59 ML](day59_1125_ml.ipynb) | 11/25 | 모델 저장·불러오기(joblib·pickle·`save_model`), 파라미터 묶어 넘기기(`**`·`set_params`), 조기 종료(`early_stopping_rounds`·`eval_set`·`best_iteration`), 상관계수(`df.corr()`·히트맵·직선 관계만 봄) | `ml/m16_joblib1_save.py` ~ `m19_correlation_coefficient3.py` |
 | [day62 토치](day62_1130_torch.ipynb) | 11/30 | 토치용 WSL 배포판(`wsl --install Ubuntu-24.04 --name`·VS Code 원격 연결), 설치 순서(apt → miniconda → `conda create` → `pip3 install torch torchvision`), CUDA 툴킷과 libcuda 충돌(세그폴트로 종료), 장치 지정(`.cuda()`·`set_default_device`·`.device`), 텐서 변환(`FloatTensor`·`unsqueeze`), 선형회귀 훈련 루프(`nn.Linear`·`MSELoss`·`SGD`·`zero_grad`→`backward`→`step`) | `torch/torch01_gpu.py` ~ `torch04_1.py` |
+| [day63 토치](day63_1201_torch.ipynb) | 12/01 | 윈도우 토치 환경(`--index-url`로 CUDA 라인 지정), 기울기 누적(`backward()`가 `.grad`에 더함·`step()`이 읽어 갱신·텐서플로는 배치마다 초기화·안 지우면 gradient exploding), `zero_grad`(`set_to_none=True`가 기본·훈련 함수 맨 위), 누적을 일부러 쓰는 경우(작은 배치로 `backward()`만 반복), 평가와 추론(`model.eval()`·`torch.no_grad()`·`grad_fn`), 장치 옮기기(`torch.device`·`.to(DEVICE)`·장치가 섞일 때 나는 에러) | `torch/torch04_1.py` ~ `torch04_2_gpu.py` |
 
 ## 참조 문서
 
