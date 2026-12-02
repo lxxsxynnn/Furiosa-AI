@@ -592,7 +592,7 @@
 - 텐서 변환과 모양 — `torch.FloatTensor(x)`·`torch.tensor(x, dtype=torch.float32)`, `unsqueeze(1)`로 `(3,)`을 `(3, 1)`로, `nn.Linear`는 `(N, 특성)` 2차원을 받음 — [day62 토치 §5](day62_1130_torch.ipynb)
 - 훈련 루프 — `nn.Linear`·`nn.MSELoss`·`optim.SGD`, epoch마다 `zero_grad` → `backward` → `step`을 직접 호출, `loss.item()`으로 값만 꺼냄 — [day62 토치 §6](day62_1130_torch.ipynb)
 - 기울기가 쌓이는 곳 — `backward()`가 파라미터의 `.grad`에 더하고 `step()`이 그걸 읽어 갱신, 덮어쓰지 않으므로 지난 호출 값이 남음 — [day63 토치 §2-1](day63_1201_torch.ipynb)
-- 누적하는 이유 — `G = G_new`(텐서플로)와 `G += G_new`(토치), 배치마다 초기화하면 마지막 배치 기울기만 남음, 쌓인 채로 두면 gradient exploding — [day63 토치 §2-2](day63_1201_torch.ipynb)
+- 누적하는 이유 — `G = G_new`(텐서플로)와 `G += G_new`(토치), 배치마다 초기화하면 마지막 배치 기울기만 남음, 쌓인 채로 두면 최솟값에 닿아도 걸음이 0이 되지 않음 — [day63 토치 §2-2](day63_1201_torch.ipynb)
 - `zero_grad` — 쌓인 `.grad`를 비움, `set_to_none=True`가 기본이라 `None`으로 되돌림, `backward()` 앞에만 있으면 되고 훈련 함수 맨 위가 관례 — [day63 토치 §2-3](day63_1201_torch.ipynb)
 - 누적을 일부러 쓰는 경우 — 메모리가 모자라면 작은 배치로 `backward()`만 여러 번 부르고 마지막에 `step()` 한 번, 큰 배치 한 번과 같은 효과 — [day63 토치 §2 cf)](day63_1201_torch.ipynb)
 - 평가와 추론 — `model.eval()`로 모드 전환하고 `torch.no_grad()`로 기울기 계산을 막음, 평가 함수에는 `optimizer`를 넘기지 않음 — [day63 토치 §3](day63_1201_torch.ipynb)
@@ -600,6 +600,13 @@
 - 손실 함수 인자 순서 — `criterion(예측, 정답)`이 관례, MSE는 바꿔도 같지만 크로스 엔트로피는 결과가 달라짐 — [day63 토치 §3 cf)](day63_1201_torch.ipynb)
 - 장치 옮기기 — `torch.device('cuda' if ... else 'cpu')`로 정하고 `텐서.to(DEVICE)`·`모델.to(DEVICE)`로 보냄, `.cuda()`와 달리 CPU 환경에서도 같은 코드가 돌아감 — [day63 토치 §4](day63_1201_torch.ipynb)
 - 장치가 섞일 때 — `Expected all tensors to be on the same device`, `mat1`이 입력·`other tensors`가 가중치, `model(텐서).to(DEVICE)`는 결과만 옮기므로 입력이 CPU에 남음 — [day63 토치 §4 cf)](day63_1201_torch.ipynb)
+- 입력 표준화 — 토치에는 스케일러가 없어 `(x - torch.mean(x)) / torch.std(x)`를 직접 씀, 열별로 구할 때는 `dim=0`, 예측할 값에도 같은 기준을 적용 — [day64 토치 §1](day64_1202_torch.ipynb)
+- `no_grad`가 떼는 것 — 값은 같고 `requires_grad`가 `False`·`grad_fn`이 `None`, 거슬러 올라갈 길이 없어 `backward()`가 `RuntimeError`로 멈춤 — [day64 토치 §2](day64_1202_torch.ipynb)
+- 층 쌓기 — `nn.Sequential(층, 층, ...)`에 나열, 앞 층의 출력 수와 뒤 층의 입력 수를 맞춤, `.to(DEVICE)`는 묶음에 한 번 — [day64 토치 §3](day64_1202_torch.ipynb)
+- 입력과 출력 열 수 — x의 열 수가 첫 층의 입력·y의 열 수가 마지막 층의 출력, 열이 여러 개면 이미 2차원이라 `unsqueeze`가 필요 없음 — [day64 토치 §4](day64_1202_torch.ipynb)
+- 열 수가 안 맞을 때 — `addmm: mat1 and mat2 shapes cannot be multiplied (7x1 and 3x5)`, `mat1`이 입력·`mat2`가 첫 층의 가중치 — [day64 토치 §4 cf)](day64_1202_torch.ipynb)
+- 텐서에서 값 꺼내기 — `.item()`은 값이 하나일 때만·`.tolist()`는 여러 개도 됨, 넘파이는 `detach().cpu().numpy()` 순서 — [day64 토치 §5](day64_1202_torch.ipynb)
+- train/test 분리(토치) — 훈련 함수에는 train·평가 함수에는 test를 넘김, 스케일 기준은 `x_train`에서만 구해 `x_test`에 적용 — [day64 토치 §6](day64_1202_torch.ipynb)
 - 케라스와 달라지는 자리 — `nn.Linear(입력, 출력)`과 `Dense(출력, input_dim)`의 순서가 반대, `compile` 없이 loss·optimizer를 따로 만들어 훈련 함수에서 씀 — [day62 토치 §6 cf)](day62_1130_torch.ipynb)
 ### WSL·원격 접속
 
