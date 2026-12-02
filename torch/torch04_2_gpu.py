@@ -3,8 +3,7 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 
-#  GPU에서 선형회귀 훈련시키기
-
+# GPU에서 선형회귀 훈련시키기 - torch.device, .to(DEVICE)
 USE_CUDA = torch.cuda.is_available()
 DEVICE = torch.device('cuda' if USE_CUDA else 'cpu')
 print('torch: ', torch.__version__, ', using device: ', DEVICE) # torch:  2.15.0+cu132 , using device:  cuda

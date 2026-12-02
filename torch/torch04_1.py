@@ -4,7 +4,6 @@ import torch.nn as nn
 import torch.optim as optim
 
 # 선형회귀 훈련 루프 직접 쓰기 - nn.Linear, MSELoss, SGD
-
 # 1. 데이터
 x = np.array([1, 2, 3])
 y = np.array([1, 2, 3])
