@@ -374,6 +374,8 @@
 - 지역 최저점 — 출발 위치에 따라 다른 곳에 도착. 튜닝이 필요한 이유 — [day17 §4-4](day17_0922_keras.ipynb)
 - 자동 미분 — 역전파를 손으로 쓰지 않는 이유, BPTT — [day17 §4-5](day17_0922_keras.ipynb)
 - 경사하강법 직접 구현 — `x = x - lr * gradient(x)`, 기울기가 작아지면 이동 폭도 줄어 최솟값에서 멈춤 — [day51 §2](day51_1113_keras.ipynb)
+- 연쇄법칙 — 합성함수의 미분은 겉미분과 속미분의 곱, `dL/dw = dL/dh · dh/dw`, 거쳐 온 연산이 늘면 곱해지는 항도 늘어남 — [day65 토치 §1](day65_1203_torch.ipynb)
+- 가중치 갱신 한 번 — 겉미분은 한 번만 구해 뒤로 보내고 가중치마다 속미분 `x`를 곱함, 세 단계가 `model(x)`·`backward()`·`step()`에 해당 — [day65 토치 §1-1](day65_1203_torch.ipynb)
 
 #### 회귀와 분류
 - 회귀와 분류의 차이 — [day04 §1](day04_0903_keras.ipynb)
@@ -607,6 +609,13 @@
 - 열 수가 안 맞을 때 — `addmm: mat1 and mat2 shapes cannot be multiplied (7x1 and 3x5)`, `mat1`이 입력·`mat2`가 첫 층의 가중치 — [day64 토치 §4 cf)](day64_1202_torch.ipynb)
 - 텐서에서 값 꺼내기 — `.item()`은 값이 하나일 때만·`.tolist()`는 여러 개도 됨, 넘파이는 `detach().cpu().numpy()` 순서 — [day64 토치 §5](day64_1202_torch.ipynb)
 - train/test 분리(토치) — 훈련 함수에는 train·평가 함수에는 test를 넘김, 스케일 기준은 `x_train`에서만 구해 `x_test`에 적용 — [day64 토치 §6](day64_1202_torch.ipynb)
+- 활성화 함수를 층으로 — `nn.Linear`에는 `activation` 인자가 없어 `nn.ReLU()`·`nn.SiLU()`를 `nn.Sequential` 안에 따로 넣음 — [day65 토치 §2](day65_1203_torch.ipynb)
+- `torch.tensor` — 넘파이 배열에 `dtype=torch.float32`를 지정해 바꿈, 적지 않으면 넘파이의 `float64`가 그대로 와서 층과 안 맞음 — [day65 토치 §3](day65_1203_torch.ipynb)
+- csv에서 읽은 y — `could not determine the shape of object type 'Series'`, `torch.tensor()`에 들어가기 전에 `.values`로 넘김 — [day65 토치 §3 cf)](day65_1203_torch.ipynb)
+- 넘파이로 바꿔야 하는 자리 — 토치 함수는 텐서를 그대로 받고 sklearn 지표는 넘파이를 받음, GPU면 `.cpu()`·그래프가 붙었으면 `.detach()` — [day65 토치 §3 cf)](day65_1203_torch.ipynb)
+- 이진분류(토치) — 마지막 층 뒤에 `nn.Sigmoid()`를 붙이고 `nn.BCELoss()`, 정확도는 `np.round`로 라벨을 만들어 구함 — [day65 토치 §4](day65_1203_torch.ipynb)
+- `BCELoss` 인자 순서 — `criterion(예측, 정답)`, 크로스 엔트로피는 두 자리의 역할이 달라 바꾸면 손실만 큰 값으로 나옴 — [day65 토치 §4 cf)](day65_1203_torch.ipynb)
+- 회귀(토치) — 출력층 뒤에 활성화 함수를 붙이지 않고 `nn.MSELoss()`, `r2_score`는 넘파이로 내려서 넘김 — [day65 토치 §5](day65_1203_torch.ipynb)
 - 케라스와 달라지는 자리 — `nn.Linear(입력, 출력)`과 `Dense(출력, input_dim)`의 순서가 반대, `compile` 없이 loss·optimizer를 따로 만들어 훈련 함수에서 씀 — [day62 토치 §6 cf)](day62_1130_torch.ipynb)
 ### WSL·원격 접속
 
