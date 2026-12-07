@@ -81,7 +81,7 @@ def evaluate(model, criterion, x, y):   # 추론 부분엔 가중치 갱신이 �
 
     with torch.no_grad():
         y_predict = model(x)
-        loss2 = criterion(y, y_predict)#.cpu().numpy()   # 텐서가 나오는 자리에서 바로 꺼내도 됨 - 넘파이 배열에도 .item()이 있어 return은 그대로
+        loss2 = criterion(y, y_predict).cpu().numpy()   # 텐서가 나오는 자리에서 바로 꺼내도 됨 - 넘파이 배열에도 .item()이 있어 return은 그대로
 
     return loss2.item()
 
@@ -93,10 +93,9 @@ with torch.no_grad():
     result = model((torch.Tensor([[10, 31, 211]]).to(DEVICE) - x_mean) / x_std)      # Final Loss:  2.877698079828406e-13
 print('Predict of [[10, 31, 211]]: ', result)                                    # Predict of [[10, 31, 211]]:  tensor([[1.1000e+01, 5.9605e-07]], device='cuda:0')
 # print('Predict of [[10, 31, 211]]: ', result.item())                             # item()은 값 하나짜리 텐서에만 적용되는 메서드
-print('Predict of [[10, 31, 211]]: ', result.tolist())                           # Predict of [[10, 31, 211]]:  [[11.000000953674316, 5.960464477539062e-07]]
 
 # detach() : 그래프에서 떼어냄 - grad_fn이 빠짐 (no_grad 안에서 만들면 필요 없음)
 # cpu()    : CPU로 내림 - device 표시가 빠짐
 # numpy()  : 넘파이 배열로 변환
-# print('Predict of [[10, 31, 211]]: ', result.cpu().numpy())
+print('Predict of [[10, 31, 211]]: ', result.cpu().numpy())
 # print('Predict of [[10, 31, 211]]: ', result.detach().cpu().numpy())   # no_grad를 안 쓸 때는 detach()부터

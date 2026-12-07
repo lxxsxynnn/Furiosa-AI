@@ -94,10 +94,9 @@ with torch.no_grad():
     result = model((torch.Tensor([[10]]).to(DEVICE) - x_mean) / x_std)      # Final Loss:  1.6555720553160236e-12
 print('Predict of [[10]]: ', result)                                    # Predict of [[10]]:  tensor([[ 1.1000e+01,  3.6359e-06, -1.0000e+00]], device='cuda:0')
 # print('Predict of [[10]]: ', result.item())                             # item()은 값 하나짜리 텐서에만 적용되는 메서드
-print('Predict of [[10]]: ', result.tolist())                           # Predict of [[10]]:  [[10.999999046325684, 3.635883331298828e-06, -1.000002384185791]]
 
 # detach() : 그래프에서 떼어냄 - grad_fn이 빠짐 (no_grad 안에서 만들면 필요 없음)
 # cpu()    : CPU로 내림 - device 표시가 빠짐
 # numpy()  : 넘파이 배열로 변환
 # print('Predict of [[10]]: ', result.cpu().numpy())
-# print('Predict of [[10]]: ', result.detach().cpu().numpy())   # no_grad를 안 쓸 때는 detach()부터
+print('Predict of [[10]]: ', result.detach().cpu().numpy())   # detach()는 no_grad를 안 썼을 때 필요 - 여기선 없어도 됨
