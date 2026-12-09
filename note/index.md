@@ -202,6 +202,7 @@
 - 가중치 확인 — `model.weights`·`trainable_weights`, `Dense`마다 `kernel`·`bias`, `kernel`은 `(입력 노드 수, 출력 노드 수)`, `bias`는 0으로 시작 — [day28 §1](day28_1013_keras.ipynb)
 - 가중치로 직접 계산 — 입력마다 `kernel` 열 값을 곱해 더하고 `bias`를 더함, `predict`와 비교 — [day28 §1-1](day28_1013_keras.ipynb)
 - 랜덤 고정 — `random.seed`·`np.random.seed`·`tf.random.set_seed`, 같은 층 구성이면 처음 가중치가 같음 — [day28 §1 cf)](day28_1013_keras.ipynb)
+- 랜덤 고정(토치) — `tf.random.set_seed` 자리에 `torch.manual_seed`·`torch.cuda.manual_seed`, `random_state`는 데이터 분할만 잡아 가중치는 따로 고정해야 함 — [day68 토치 §2](day68_1208_torch.ipynb)
 
 #### 활성화 함수
 - 활성화 함수란, 기본값이 `linear`라는 것 — [day05 §3](day05_0904_keras.ipynb)
@@ -616,6 +617,11 @@
 - 이진분류(토치) — 마지막 층 뒤에 `nn.Sigmoid()`를 붙이고 `nn.BCELoss()`, 정확도는 `np.round`로 라벨을 만들어 구함 — [day65 토치 §4](day65_1203_torch.ipynb)
 - `BCELoss` 인자 순서 — `criterion(예측, 정답)`, 크로스 엔트로피는 두 자리의 역할이 달라 바꾸면 손실만 큰 값으로 나옴 — [day65 토치 §4 cf)](day65_1203_torch.ipynb)
 - 회귀(토치) — 출력층 뒤에 활성화 함수를 붙이지 않고 `nn.MSELoss()`, `r2_score`는 넘파이로 내려서 넘김 — [day65 토치 §5](day65_1203_torch.ipynb)
+- 다중분류(토치) — 출력층 노드를 클래스 수만큼 두고 활성화는 붙이지 않음, 케라스의 `activation='softmax'`와 원핫이 `nn.CrossEntropyLoss()` 안으로 들어감, 예측은 `torch.argmax(dim=1)`로 라벨을 만들어 `accuracy_score`에 넘김 — [day68 토치 §1](day68_1208_torch.ipynb)
+- 다중분류의 y — `dtype=torch.long`에 `unsqueeze` 없이 1차원, 원핫도 하지 않고 클래스 번호를 그대로 넣음 — [day68 토치 §1](day68_1208_torch.ipynb)
+- 과제별 설정 — 회귀·이진·다중에서 `y`의 자료형과 차원·출력층·손실 함수·예측 처리가 같이 바뀜 — [day68 토치 §1-1](day68_1208_torch.ipynb)
+- 랜덤 고정(토치) — `random.seed`·`np.random.seed`·`torch.manual_seed`·`torch.cuda.manual_seed`를 import 다음에 걸어 초기 가중치까지 고정 — [day68 토치 §2](day68_1208_torch.ipynb)
+- `torch.cuda.manual_seed` — `torch.manual_seed`가 GPU 난수까지 걸어서 같은 시드면 덧거는 자리, 다른 시드를 넣으면 GPU 쪽만 덮임 — [day68 토치 §2 cf)](day68_1208_torch.ipynb)
 - 케라스와 달라지는 자리 — `nn.Linear(입력, 출력)`과 `Dense(출력, input_dim)`의 순서가 반대, `compile` 없이 loss·optimizer를 따로 만들어 훈련 함수에서 씀 — [day62 토치 §6 cf)](day62_1130_torch.ipynb)
 ### WSL·원격 접속
 

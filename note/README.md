@@ -75,6 +75,7 @@ Keras 딥러닝 학습 노트. 날짜별 노트북 한 개 + 그날 실습한 �
 | [day63 토치](day63_1201_torch.ipynb) | 12/01 | 윈도우 토치 환경(`--index-url`로 CUDA 라인 지정), 기울기 누적(`backward()`가 `.grad`에 더함·`step()`이 읽어 갱신·텐서플로는 배치마다 초기화·안 지우면 걸음이 줄지 않아 수렴하지 못함), `zero_grad`(`set_to_none=True`가 기본·훈련 함수 맨 위), 누적을 일부러 쓰는 경우(작은 배치로 `backward()`만 반복), 평가와 추론(`model.eval()`·`torch.no_grad()`·`grad_fn`), 장치 옮기기(`torch.device`·`.to(DEVICE)`·장치가 섞일 때 나는 에러) | `torch/torch04_1.py` ~ `torch04_2_gpu.py` |
 | [day64 토치](day64_1202_torch.ipynb) | 12/02 | 입력 표준화(`torch.mean`·`torch.std`·`dim=0`·예측할 값에도 같은 기준), `no_grad`(`requires_grad`·`grad_fn`·`backward()`가 막히는 이유), 층 쌓기(`nn.Sequential`), 입력과 출력 열 수(`nn.Linear(3, 5)`·`x.T`·열 수가 안 맞을 때 나는 에러), 텐서에서 값 꺼내기(`.item()`·`.tolist()`·`detach().cpu().numpy()`), train/test 분리(스케일 기준은 train에서만) | `torch/torch05_scale.py` ~ `torch09_train_test1.py` |
 | [day65 토치](day65_1203_torch.ipynb) | 12/03 | 연쇄법칙(겉미분·속미분·`dL/dw = dL/dh · dh/dw`·가중치 갱신 한 번), 활성화 함수를 층으로(`nn.ReLU()`·`nn.SiLU()`), `torch.tensor`(`dtype=torch.float32`·csv에서 읽은 y는 `.values`·넘파이로 바꿔야 하는 자리), 이진분류(`nn.Sigmoid()`·`nn.BCELoss()`·`np.round`·인자 순서), 회귀(출력층 비움·`nn.MSELoss()`·`r2_score`) | `torch/torch09_train_test2.py` ~ `torch11_regression02_diabetes.py` |
+| [day68 토치](day68_1208_torch.ipynb) | 12/08 | 다중분류(출력층에 활성화를 붙이지 않고 `nn.CrossEntropyLoss()`가 softmax와 원핫을 안에서 처리·출력층 노드는 클래스 수·`y`는 `long` 1차원·`torch.argmax(dim=1)`로 라벨), 과제별 설정(회귀·이진·다중 비교), 랜덤 고정(`random.seed`·`np.random.seed`·`torch.manual_seed`·`torch.cuda.manual_seed`) | `torch/torch12_multiclass_00_iris.py` ~ `torch13_fix_random.py` |
 
 ## 참조 문서
 
