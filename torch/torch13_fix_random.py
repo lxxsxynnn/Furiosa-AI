@@ -26,7 +26,7 @@ x = datasets.data
 y = datasets.target
 
 x_train, x_test, y_train, y_test = train_test_split(
-    x, y, train_size=0.9, shuffle=True, random_state=234,
+    x, y, train_size=0.9, shuffle=True, random_state=343,
     stratify=y,
 )
 
@@ -85,13 +85,13 @@ fianl_loss = evaluate(model, criterion, x_test, y_test)
 print('Final loss: ', fianl_loss)
 
 y_predict = model(x_test)
-print(y_predict[0])     # tensor([-42.8875, -20.9547,  50.4188], device='cuda:0', grad_fn=<SelectBackward0>)
+print(y_predict[0])     # tensor([ 56.3376,  16.5907, -85.0431], device='cuda:0', grad_fn=<SelectBackward0>)
 y_predict = torch.argmax(y_predict, dim=1)   # 열 방향으로 가장 큰 자리의 번호
-print(y_predict[0])     # tensor(2, device='cuda:0')
+print(y_predict[0])     # tensor(0, device='cuda:0')
 
 y_test = y_test.cpu().numpy()
 # y_predict = y_predict.detach().cpu().numpy()
 y_predict = y_predict.cpu().numpy()
 
 acc = accuracy_score(y_test, y_predict)
-print('accuracy_score: ', acc)  # accuracy_score: 0.8
+print('accuracy_score: ', acc)  # accuracy_score: 0.9333333333333333
