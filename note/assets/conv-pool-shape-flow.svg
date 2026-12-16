@@ -1,0 +1,73 @@
+<svg width="700" viewBox="0 0 760 530" role="img" xmlns="http://www.w3.org/2000/svg">
+<style>
+  svg { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif; }
+  text { fill: #1a1a1a; }
+  .title { font-size: 15px; font-weight: 600; }
+  .shape { font-size: 15px; font-weight: 600; }
+  .op    { font-size: 13px; font-weight: 600; fill: #343a40; }
+  .calc  { font-size: 12px; fill: #52514e; }
+  .leg   { font-size: 12px; fill: #52514e; }
+  .in    { fill: #EEF2FF; stroke: #4C6EF5; stroke-width: 2; }
+  .conv  { fill: #FFF0F6; stroke: #E64980; stroke-width: 2; }
+  .pool  { fill: #FFF4E6; stroke: #F76707; stroke-width: 2; }
+  .flat  { fill: #E6FCF5; stroke: #0CA678; stroke-width: 2; }
+  .ghost { fill: #f1f3f5; stroke: #adb5bd; stroke-width: 2; stroke-dasharray: 5 4; }
+  .arrow { stroke: #898781; stroke-width: 2; fill: none; }
+</style>
+<title>torch17_cnn01 Conv2d·MaxPool2d 층별 크기 변화</title>
+<desc>56×56 흑백 이미지가 Conv2d와 MaxPool2d를 세 번 지나 (16, 5, 5)가 되고, Flatten으로 펴면 400이 돼 nn.Linear의 입력 수가 되는 과정</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#898781"/></marker>
+</defs>
+<rect x="0" y="0" width="760" height="530" fill="#ffffff"/>
+<text x="40" y="32" class="title">Conv2d·MaxPool2d를 지나며 바뀜는 크기 (torch17_cnn01)</text>
+<rect x="40" y="62" width="180" height="40" rx="6" class="in"/>
+<text x="130" y="88" class="shape" text-anchor="middle">(1, 56, 56)</text>
+<path d="M130 102 V146" class="arrow" marker-end="url(#arrow)"/>
+<text x="234" y="122" class="op">Conv2d(1, 64, 3×3)</text>
+<text x="234" y="140" class="calc">56 - 3 + 1 = 54</text>
+<rect x="40" y="150" width="180" height="40" rx="6" class="conv"/>
+<text x="130" y="176" class="shape" text-anchor="middle">(64, 54, 54)</text>
+<path d="M130 190 V234" class="arrow" marker-end="url(#arrow)"/>
+<text x="234" y="210" class="op">MaxPool2d(2×2)</text>
+<text x="234" y="228" class="calc">54 ÷ 2 = 27</text>
+<rect x="40" y="238" width="180" height="40" rx="6" class="pool"/>
+<text x="130" y="264" class="shape" text-anchor="middle">(64, 27, 27)</text>
+<path d="M130 278 V322" class="arrow" marker-end="url(#arrow)"/>
+<text x="234" y="298" class="op">Conv2d(64, 32, 3×3)</text>
+<text x="234" y="316" class="calc">27 - 3 + 1 = 25</text>
+<rect x="40" y="326" width="180" height="40" rx="6" class="conv"/>
+<text x="130" y="352" class="shape" text-anchor="middle">(32, 25, 25)</text>
+<path d="M130 366 V410" class="arrow" marker-end="url(#arrow)"/>
+<text x="234" y="386" class="op">MaxPool2d(2×2)</text>
+<text x="234" y="404" class="calc">25 ÷ 2 = 12  ← 나머지 버림</text>
+<rect x="40" y="414" width="180" height="40" rx="6" class="pool"/>
+<text x="130" y="440" class="shape" text-anchor="middle">(32, 12, 12)</text>
+<rect x="420" y="62" width="180" height="40" rx="6" class="ghost"/>
+<text x="510" y="88" class="shape" text-anchor="middle">(32, 12, 12)</text>
+<path d="M510 102 V146" class="arrow" marker-end="url(#arrow)"/>
+<text x="614" y="122" class="op">Conv2d(32, 16, 3×3)</text>
+<text x="614" y="140" class="calc">12 - 3 + 1 = 10</text>
+<rect x="420" y="150" width="180" height="40" rx="6" class="conv"/>
+<text x="510" y="176" class="shape" text-anchor="middle">(16, 10, 10)</text>
+<path d="M510 190 V234" class="arrow" marker-end="url(#arrow)"/>
+<text x="614" y="210" class="op">MaxPool2d(2×2)</text>
+<text x="614" y="228" class="calc">10 ÷ 2 = 5</text>
+<rect x="420" y="238" width="180" height="40" rx="6" class="pool"/>
+<text x="510" y="264" class="shape" text-anchor="middle">(16, 5, 5)</text>
+<path d="M510 278 V322" class="arrow" marker-end="url(#arrow)"/>
+<text x="614" y="298" class="op">Flatten</text>
+<text x="614" y="316" class="calc">16 × 5 × 5</text>
+<rect x="420" y="326" width="180" height="40" rx="6" class="flat"/>
+<text x="510" y="352" class="shape" text-anchor="middle">400</text>
+<path d="M510 366 V410" class="arrow" marker-end="url(#arrow)"/>
+<text x="614" y="386" class="op">Linear(400, 32)</text>
+<rect x="420" y="414" width="180" height="40" rx="6" class="flat"/>
+<text x="510" y="440" class="shape" text-anchor="middle">32</text>
+<rect x="40" y="494" width="14" height="14" rx="3" class="conv"/>
+<text x="62" y="506" class="leg">Conv2d 통과 — 채널 수가 바뀜</text>
+<rect x="236" y="494" width="14" height="14" rx="3" class="pool"/>
+<text x="258" y="506" class="leg">MaxPool2d 통과 — 가로·세로만 줄어듬</text>
+<rect x="498" y="494" width="14" height="14" rx="3" class="ghost"/>
+<text x="520" y="506" class="leg">앞 칸에서 이어짐</text>
+</svg>

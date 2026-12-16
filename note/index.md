@@ -637,6 +637,12 @@
 - 이미지 펴기 — `nn.Linear`가 `(N, 특성)`을 받아 `(28, 28)`을 `reshape(-1, 784)`로 폄, `view`도 같은 모양을 내놓음 — [day73 토치 §2](day73_1215_torch.ipynb)
 - 층 묶어서 정의 — `nn.Sequential`을 클래스 속성으로 둬서 선형과 활성화를 한 덩어리로 묶고, `forward`는 묶음만 순서대로 부름 — [day73 토치 §3](day73_1215_torch.ipynb)
 - 에폭마다 검증 — 에폭마다 훈련 함수와 평가 함수를 같이 불러 지표를 나란히 찍음, 정확도는 `(y_predict == y_batch).float().mean()`으로 구해 넘파이로 내리지 않음 — [day73 토치 §4](day73_1215_torch.ipynb)
+- transform — 데이터셋에서 샘플을 꺼낼 때 적용할 변형을 `Compose`로 묶어 `transform=`으로 등록, `ToTensor`가 축 순서·자료형·0~1 변환을 한 번에 함 — [day74 토치 §1](day74_1216_torch.ipynb)
+- 컬러 이미지의 채널 — `(32, 32, 3)`이 `ToTensor`를 지나면 `(3, 32, 32)`가 되고, DNN에 넣으려고 펴면 3072 — [day74 토치 §1 cf)](day74_1216_torch.ipynb)
+- `nn.Conv2d` — 첫 인자에 채널 수만 적고 가로·세로는 들어온 모양을 따름, `padding` 기본값이 0이라 지날 때마다 `kernel_size - 1`만큼 줄어듦 — [day74 토치 §2](day74_1216_torch.ipynb)
+- `nn.MaxPool2d` — 구역에서 가장 큰 값만 남겨 가로·세로를 줄임, 채널 수는 그대로고 나누어떨어지지 않으면 버림 — [day74 토치 §3](day74_1216_torch.ipynb)
+- Flatten — 합성곱을 지난 `(N, C, H, W)`를 `(N, 특성)`으로 폄, `x.view(x.shape[0], -1)`과 층으로 두는 `nn.Flatten()` — [day74 토치 §4](day74_1216_torch.ipynb)
+- 모델 구조 확인 — `print(model)`은 층 구성만, `torchinfo`의 `summary(model, (32, 1, 56, 56))`은 층마다 출력 모양과 파라미터 수까지 — [day74 토치 §5](day74_1216_torch.ipynb)
 - 케라스와 달라지는 자리 — `nn.Linear(입력, 출력)`과 `Dense(출력, input_dim)`의 순서가 반대, `compile` 없이 loss·optimizer를 따로 만들어 훈련 함수에서 씀 — [day62 토치 §6 cf)](day62_1130_torch.ipynb)
 ### WSL·원격 접속
 
