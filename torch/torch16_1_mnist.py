@@ -2,8 +2,6 @@ import numpy as np
 import torch
 import torch.nn as nn
 import torch.optim as optim
-from sklearn.datasets import load_breast_cancer
-from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import RobustScaler
 from sklearn.metrics import accuracy_score
 import random
@@ -143,8 +141,6 @@ def evaluate(model, criterion, loader):
     with torch.no_grad():
          for x_batch, y_batch in loader:
             x_batch, y_batch = x_batch.to(DEVICE), y_batch.to(DEVICE)
-    
-            optimizer.zero_grad()
     
             hypothesis = model(x_batch)
             loss = criterion(hypothesis, y_batch)
