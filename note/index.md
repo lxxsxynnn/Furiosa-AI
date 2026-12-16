@@ -632,6 +632,11 @@
 - `DataLoader` — 데이터셋을 배치 단위로 꺼냄, `batch_size`·`shuffle`은 케라스 `fit`에 주던 인자 자리, `len`은 배치 개수고 인덱싱은 안 됨 — [day72 토치 §2](day72_1214_torch.ipynb)
 - 배치 훈련 루프 — 훈련 함수가 loader를 돌며 배치마다 `zero_grad`~`step`, 에폭 손실은 배치 손실의 평균, 지표는 예측과 정답을 모아 `torch.cat(리스트, dim=0)`으로 이어 붙여 한 번에 구함 — [day72 토치 §3](day72_1214_torch.ipynb)
 - 평가 loader의 shuffle — 섞여도 x와 y의 쌍은 유지되지만 순서가 바뀌므로 지표에는 loader에서 나온 `y_batch`를 모아 씀 — [day72 토치 §3 cf)](day72_1214_torch.ipynb)
+- torchvision 데이터셋 — `MNIST(path, train=True, download=True)`로 받고 `train=False`로 테스트 셋을 따로 만듦, 꺼낸 샘플은 `(PIL 이미지, 라벨)` 튜플 — [day73 토치 §1](day73_1215_torch.ipynb)
+- `.data`·`.targets` — 데이터셋에서 x와 y를 텐서로 꺼냄, `/255.`로 0~1에 맞추면서 `uint8`이 실수로 바뀜 — [day73 토치 §2](day73_1215_torch.ipynb)
+- 이미지 펴기 — `nn.Linear`가 `(N, 특성)`을 받아 `(28, 28)`을 `reshape(-1, 784)`로 폄, `view`도 같은 모양을 내놓음 — [day73 토치 §2](day73_1215_torch.ipynb)
+- 층 묶어서 정의 — `nn.Sequential`을 클래스 속성으로 둬서 선형과 활성화를 한 덩어리로 묶고, `forward`는 묶음만 순서대로 부름 — [day73 토치 §3](day73_1215_torch.ipynb)
+- 에폭마다 검증 — 에폭마다 훈련 함수와 평가 함수를 같이 불러 지표를 나란히 찍음, 정확도는 `(y_predict == y_batch).float().mean()`으로 구해 넘파이로 내리지 않음 — [day73 토치 §4](day73_1215_torch.ipynb)
 - 케라스와 달라지는 자리 — `nn.Linear(입력, 출력)`과 `Dense(출력, input_dim)`의 순서가 반대, `compile` 없이 loss·optimizer를 따로 만들어 훈련 함수에서 씀 — [day62 토치 §6 cf)](day62_1130_torch.ipynb)
 ### WSL·원격 접속
 

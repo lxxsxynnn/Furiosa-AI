@@ -79,6 +79,7 @@ Keras 딥러닝 학습 노트. 날짜별 노트북 한 개 + 그날 실습한 �
 | [day69 토치](day69_1209_torch.ipynb) | 12/09 | 모델 클래스(`nn.Module` 상속·`super().__init__()`·`__init__`에 층을 속성으로 두고 `forward`에 순서·`model(x)`가 `forward`를 부름·`forward` 이름을 틀렸을 때), 케라스 층 옮기기(`nn.Conv2d`·`nn.Conv1d`·`nn.AdaptiveAvgPool2d(1)`·축 순서 `(N, C, H, W)`·`Flatten` 뒤 입력 수 계산) | `torch/torch14_class00_iris.py` ~ `torch14_class08_wine.py` |
 | [day69 파이썬](day69_1209_python.ipynb) | 12/09 | 상속(`class Son(Father)`·`super().__init__(name)`·자식에 `__init__`이 있으면 부모 것은 자동으로 돌지 않음), 클래스 변수(`Father.c`·`self.c`·`super().c`·클래스 바깥에서는 `super(Son, bbb)`) | `python/p05_class_init01.py` ~ `p05_class_init02.py` |
 | [day72 토치](day72_1214_torch.ipynb) | 12/14 | `TensorDataset`(x와 y를 쌍으로 묶음·`len`은 쌍의 수·`[0]`은 튜플), `DataLoader`(`batch_size`·`shuffle`·`len`은 배치 개수·인덱싱 안 됨), 배치 훈련 루프(배치마다 `zero_grad`~`step`·에폭 손실은 배치 평균·예측을 모아 `torch.cat`) | `torch/torch15_DataLoader00_iris.py` ~ `torch15_DataLoader08_wine.py` |
+| [day73 토치](day73_1215_torch.ipynb) | 12/15 | torchvision 데이터셋(`MNIST(path, train=True, download=True)`·`[0]`은 `(PIL 이미지, 라벨)`·train과 test를 따로 만듦), 스케일링과 펴기(`.data`·`.targets`·`/255.`·`reshape(-1, 784)`), 층 묶어서 정의(`nn.Sequential`을 클래스 속성으로), 에폭마다 검증(`(y_predict == y_batch).float().mean()`) | `torch/torch16_1_mnist.py` |
 
 ## 참조 문서
 
