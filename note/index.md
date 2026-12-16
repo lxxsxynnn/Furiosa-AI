@@ -409,6 +409,9 @@
 - 조건식 — `값 if 조건 else 값` 순서, `lambda`나 `map` 안에 한 줄로 넣음 — [day48 파이썬 §2](day48_1110_python.ipynb)
 - 데코레이터 — 함수를 받아 기능을 덧붙인 함수를 돌려줌, `@deco`는 `hello2 = deco(hello2)`와 같고 `return wrapper`는 괄호 없이 함수 자체를 돌려줌 — [day54 파이썬 §1](day54_1118_python.ipynb)
 - 실행 시간 측정 데코레이터 — `func()` 앞뒤에서 `time.perf_counter()`로 재서 찍음, 재는 코드는 데코레이터에만 두고 꾸밀 함수에는 `@timer`만 붙임 — [day54 파이썬 §2](day54_1118_python.ipynb)
+- 상속 — `class Son(Father)`로 부모의 속성과 메서드를 물려받음, 자식에 `__init__`이 있으면 부모의 `__init__`은 자동으로 돌지 않아 `super().__init__(name)`으로 부름 — [day69 파이썬 §1](day69_1209_python.ipynb)
+- 클래스 변수 — `__init__` 밖에 적어 인스턴스 없이 클래스 이름으로 접근, `self.c`는 자기 클래스에 없으면 부모로 올라가 찾고 `super().c`는 부모 쪽부터 찾음 — [day69 파이썬 §2](day69_1209_python.ipynb)
+- 클래스 바깥의 `super()` — 인자 없는 형태는 메서드 안에서만 되고, 바깥에서는 `super(Son, bbb).c`처럼 클래스와 인스턴스를 같이 적음 — [day69 파이썬 §2 cf)](day69_1209_python.ipynb)
 
 #### 모듈·패키지
 - 모듈 — 함수·변수를 모아 둔 `.py` 파일, `import <모듈>`은 이름을 붙여 쓰고 `from <모듈> import <이름>`은 바로 씀, 같은 폴더면 경로를 안 적음 — [day45 파이썬 §1](day45_1105_python.ipynb)
@@ -622,6 +625,13 @@
 - 과제별 설정 — 회귀·이진·다중에서 `y`의 자료형과 차원·출력층·손실 함수·예측 처리가 같이 바뀜 — [day68 토치 §1-1](day68_1208_torch.ipynb)
 - 랜덤 고정(토치) — `random.seed`·`np.random.seed`·`torch.manual_seed`·`torch.cuda.manual_seed`를 import 다음에 걸어 초기 가중치까지 고정 — [day68 토치 §2](day68_1208_torch.ipynb)
 - `torch.cuda.manual_seed` — `torch.manual_seed`가 GPU 난수까지 걸어서 같은 시드면 덧거는 자리, 다른 시드를 넣으면 GPU 쪽만 덮임 — [day68 토치 §2 cf)](day68_1208_torch.ipynb)
+- 모델 클래스 — `nn.Module`을 상속해 `__init__`에 층을 속성으로 두고 `forward`에 부르는 순서를 적음, `model(x)`가 `__call__`을 거쳐 `forward`를 부름 — [day69 토치 §1](day69_1209_torch.ipynb)
+- `forward`를 찾지 못할 때 — `nn.Module`의 `forward`는 `NotImplementedError`를 내는 자리만 잡아 둔 것, 이름을 틀리면 덮어쓰지 못하고 `super().__init__()`을 빼면 층을 속성에 넣을 때 막힘 — [day69 토치 §1 cf)](day69_1209_torch.ipynb)
+- 케라스 층 옮기기 — `nn.Conv2d`·`nn.Conv1d`·`nn.AdaptiveAvgPool2d(1)`로 바꿔 적고 입력 축은 `(N, C, H, W)`, `Flatten` 뒤 `nn.Linear`의 입력 수는 채널 수 × 길이를 직접 계산 — [day69 토치 §2](day69_1209_torch.ipynb)
+- `TensorDataset` — x와 y를 쌍으로 묶어 배치로 꺼낼 때 자리가 어긋나지 않게 함, `len`은 쌍의 수·`[0]`은 `(x, y)` 튜플 — [day72 토치 §1](day72_1214_torch.ipynb)
+- `DataLoader` — 데이터셋을 배치 단위로 꺼냄, `batch_size`·`shuffle`은 케라스 `fit`에 주던 인자 자리, `len`은 배치 개수고 인덱싱은 안 됨 — [day72 토치 §2](day72_1214_torch.ipynb)
+- 배치 훈련 루프 — 훈련 함수가 loader를 돌며 배치마다 `zero_grad`~`step`, 에폭 손실은 배치 손실의 평균, 지표는 예측과 정답을 모아 `torch.cat(리스트, dim=0)`으로 이어 붙여 한 번에 구함 — [day72 토치 §3](day72_1214_torch.ipynb)
+- 평가 loader의 shuffle — 섞여도 x와 y의 쌍은 유지되지만 순서가 바뀌므로 지표에는 loader에서 나온 `y_batch`를 모아 씀 — [day72 토치 §3 cf)](day72_1214_torch.ipynb)
 - 케라스와 달라지는 자리 — `nn.Linear(입력, 출력)`과 `Dense(출력, input_dim)`의 순서가 반대, `compile` 없이 loss·optimizer를 따로 만들어 훈련 함수에서 씀 — [day62 토치 §6 cf)](day62_1130_torch.ipynb)
 ### WSL·원격 접속
 
