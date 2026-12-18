@@ -643,6 +643,14 @@
 - `nn.MaxPool2d` — 구역에서 가장 큰 값만 남겨 가로·세로를 줄임, 채널 수는 그대로고 나누어떨어지지 않으면 버림 — [day74 토치 §3](day74_1216_torch.ipynb)
 - Flatten — 합성곱을 지난 `(N, C, H, W)`를 `(N, 특성)`으로 폄, `x.view(x.shape[0], -1)`과 층으로 두는 `nn.Flatten()` — [day74 토치 §4](day74_1216_torch.ipynb)
 - 모델 구조 확인 — `print(model)`은 층 구성만, `torchinfo`의 `summary(model, (32, 1, 56, 56))`은 층마다 출력 모양과 파라미터 수까지 — [day74 토치 §5](day74_1216_torch.ipynb)
+- `nn.RNN` — `input_size`는 케라스 `input_dim`, `hidden_size`는 `units` 자리, `batch_first=True`로 `(N, timesteps, input_dim)`을 받고 기본값 `False`는 축 순서가 다름 — [day76 토치 §1](day76_1218_torch.ipynb)
+- RNN 파라미터 개수(토치) — 바이어스를 입력 쪽·순환 쪽 두 벌 두기 때문에 같은 설정의 케라스보다 `hidden_size`만큼 많음 — [day76 토치 §1 cf)](day76_1218_torch.ipynb)
+- RNN의 반환값 — 모든 시점의 히든 스테이트와 마지막 시점의 히든 스테이트 두 개가 나와 `x, _`로 받음, 하나만 두면 튜플이 통째로 들어가 다음 층에서 막힘 — [day76 토치 §2](day76_1218_torch.ipynb)
+- 히든 스테이트 고르기 — 3차원 출력을 `x[:, -1, :]`로 마지막 시점만 꺼내거나 `reshape`로 모든 시점을 이어 붙여 `nn.Linear`에 넘김 — [day76 토치 §3](day76_1218_torch.ipynb)
+- 데이터 하나 예측 — 샘플이 하나여도 `(1, timesteps, input_dim)` 3차원으로 맞추고, `model.eval()`과 `with torch.no_grad()`를 예측 자리에 다시 적음 — [day76 토치 §4](day76_1218_torch.ipynb)
+- `view`와 `contiguous` — `view`는 저장소를 복사하지 않고 모양만 바꿔 읽어서 저장 순서가 어긋나면 거부함, `reshape`는 그때 복사하고 `contiguous()`는 연속적인 메모리에 복사해 둠 — [day76 토치 §5](day76_1218_torch.ipynb)
+- `batch_first` 출력이 연속적이지 않은 이유 — 시점 우선으로 계산한 결과의 축만 바꿔 내보내기 때문 — [day76 토치 §5](day76_1218_torch.ipynb)
+- `nn.LSTM` — 인자와 첫 번째 반환값은 `nn.RNN`과 같고 두 번째만 `(h_n, c_n)` 튜플, 파라미터는 게이트 4개만큼 4배 — [day76 토치 §6](day76_1218_torch.ipynb)
 - 케라스와 달라지는 자리 — `nn.Linear(입력, 출력)`과 `Dense(출력, input_dim)`의 순서가 반대, `compile` 없이 loss·optimizer를 따로 만들어 훈련 함수에서 씀 — [day62 토치 §6 cf)](day62_1130_torch.ipynb)
 ### WSL·원격 접속
 
