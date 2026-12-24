@@ -1,0 +1,83 @@
+<svg width="860" viewBox="0 0 900 430" role="img" xmlns="http://www.w3.org/2000/svg">
+<style>
+  svg { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif; }
+  text { fill: #1a1a1a; }
+  .state { font-size: 15px; font-weight: 600; }
+  .todo  { font-size: 13px; fill: #52514e; }
+  .ax    { font-size: 11px; fill: #7a7873; }
+  .lg    { font-size: 12px; }
+  .frame { fill: #fbfaf8; stroke: #d6d4cf; stroke-width: 1; }
+  .axis  { stroke: #b5b2ac; stroke-width: 1.2; }
+  .tr    { stroke: #1864AB; stroke-width: 2.4; fill: none; stroke-linecap: round; }
+  .va    { stroke: #E64980; stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-dasharray: 6 4; }
+  .mark  { fill: #E64980; }
+</style>
+<title>훈련 loss와 검증 loss의 조합으로 읽는 네 가지 상태</title>
+<desc>과소적합은 두 곡선이 모두 높은 채로 멈추고, 과적합은 훈련만 내려가고 검증이 다시 올라가며, 잘 된 경우는 둘 다 낮게 붙어 있고, 학습이 안 되는 경우는 둘 다 평평하다.</desc>
+
+<!-- 범례 -->
+<rect x="0" y="0" width="900" height="430" fill="#ffffff"/>
+<line x1="620" y1="22" x2="656" y2="22" class="tr"/>
+<text x="664" y="26" class="lg">훈련 loss</text>
+<line x1="740" y1="22" x2="776" y2="22" class="va"/>
+<text x="784" y="26" class="lg">검증 loss (val_loss)</text>
+
+<!-- ── 1. 과소적합 ── -->
+<text x="30" y="66" class="state">과소적합</text>
+<rect x="30" y="80" width="190" height="120" class="frame"/>
+<line x1="30" y1="200" x2="220" y2="200" class="axis"/>
+<line x1="30" y1="80" x2="30" y2="200" class="axis"/>
+<path d="M34 96 C 70 104, 110 116, 216 122" class="tr"/>
+<path d="M34 102 C 70 112, 110 126, 216 132" class="va"/>
+<text x="24" y="90" text-anchor="end" class="ax">높음</text>
+<text x="125" y="216" text-anchor="middle" class="ax">epoch</text>
+<text x="30" y="240" class="state" font-size="13">둘 다 높은 채로 멈춤</text>
+<text x="30" y="260" class="todo">모델이 아직 데이터를 못 외움</text>
+<text x="30" y="280" class="todo">→ 깊이·filters를 키우고, 더 오래 학습</text>
+<text x="30" y="300" class="todo">→ Dropout·증폭은 오히려 줄임</text>
+
+<!-- ── 2. 과적합 ── -->
+<text x="250" y="66" class="state">과적합</text>
+<rect x="250" y="80" width="190" height="120" class="frame"/>
+<line x1="250" y1="200" x2="440" y2="200" class="axis"/>
+<line x1="250" y1="80" x2="250" y2="200" class="axis"/>
+<path d="M254 96 C 290 150, 330 182, 436 190" class="tr"/>
+<path d="M254 100 C 285 140, 310 156, 330 158 C 370 162, 400 128, 436 104" class="va"/>
+<circle cx="330" cy="158" r="4" class="mark"/>
+<text x="336" y="180" class="ax">여기서 멈췄어야 함</text>
+<text x="335" y="216" text-anchor="middle" class="ax">epoch</text>
+<text x="250" y="240" class="state" font-size="13">훈련만 내려가고 검증은 올라감</text>
+<text x="250" y="260" class="todo">훈련 데이터를 외워버림</text>
+<text x="250" y="280" class="todo">→ 증폭, Dropout, 데이터 늘리기</text>
+<text x="250" y="300" class="todo">→ EarlyStopping이 위 지점에서 멈춰줌</text>
+
+<!-- ── 3. 잘 됨 ── -->
+<text x="470" y="66" class="state">잘 됨</text>
+<rect x="470" y="80" width="190" height="120" class="frame"/>
+<line x1="470" y1="200" x2="660" y2="200" class="axis"/>
+<line x1="470" y1="80" x2="470" y2="200" class="axis"/>
+<path d="M474 96 C 510 150, 550 182, 656 190" class="tr"/>
+<path d="M474 102 C 510 154, 550 180, 656 184" class="va"/>
+<text x="464" y="198" text-anchor="end" class="ax">낮음</text>
+<text x="565" y="216" text-anchor="middle" class="ax">epoch</text>
+<text x="470" y="240" class="state" font-size="13">둘 다 낮게 붙어 있음</text>
+<text x="470" y="260" class="todo">여기서 멈춤</text>
+
+<!-- ── 4. 학습이 안 됨 ── -->
+<text x="690" y="66" class="state">학습이 안 됨</text>
+<rect x="690" y="80" width="190" height="120" class="frame"/>
+<line x1="690" y1="200" x2="880" y2="200" class="axis"/>
+<line x1="690" y1="80" x2="690" y2="200" class="axis"/>
+<path d="M694 108 L 876 108" class="tr"/>
+<path d="M694 114 L 876 114" class="va"/>
+<text x="785" y="216" text-anchor="middle" class="ax">epoch</text>
+<text x="690" y="240" class="state" font-size="13">아예 줄지 않고 평평함</text>
+<text x="690" y="260" class="todo">튜닝 문제가 아님</text>
+<text x="690" y="280" class="todo">→ 출력층·loss·y 형태가 맞는지 먼저 확인</text>
+<text x="690" y="300" class="todo">→ 그다음 learning_rate</text>
+
+<!-- 하단 한 줄 -->
+<line x1="30" y1="352" x2="870" y2="352" stroke="#d6d4cf" stroke-width="1"/>
+<text x="30" y="382" class="state" font-size="14">정확도 하나로는 구분되지 않음</text>
+<text x="30" y="406" class="todo">과소적합은 키워야 하고 과적합은 줄여야 하므로 손대는 방향이 정반대. 두 곡선을 같이 보고 상태를 먼저 정한 뒤에 움직임</text>
+</svg>

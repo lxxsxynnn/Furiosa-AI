@@ -1,0 +1,66 @@
+<svg width="860" viewBox="0 0 900 350" role="img" xmlns="http://www.w3.org/2000/svg">
+<style>
+  svg { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif; }
+  text { fill: #1a1a1a; }
+  .step  { font-size: 13px; font-weight: 600; }
+  .var   { font-size: 12px; fill: #52514e; }
+  .shape { font-size: 12px; font-weight: 600; fill: #1864AB; }
+  .note  { font-size: 11.5px; fill: #52514e; }
+  .orig  { fill: #EEF2FF; stroke: #4C6EF5; stroke-width: 1.6; }
+  .pick  { fill: #FFF4E6; stroke: #F76707; stroke-width: 1.6; }
+  .aug   { fill: #FFF0F6; stroke: #E64980; stroke-width: 1.6; }
+  .out   { fill: #E6FCF5; stroke: #0CA678; stroke-width: 1.6; }
+  .arrow { stroke: #898781; stroke-width: 1.8; fill: none; }
+</style>
+<title>원본에서 일부를 뽑아 변형하고 다시 원본에 붙여 훈련셋을 늘리는 과정</title>
+<desc>60000장 원본에서 무작위로 40000장을 뽑아 flow로 이동과 회전을 적용하고, 그 결과를 원본 60000장에 이어붙여 100000장으로 만든다. 원본은 그대로 남고 변형본이 추가된다.</desc>
+<defs>
+<marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+
+<!-- ① 뽑기 -->
+<rect x="0" y="0" width="900" height="350" fill="#ffffff"/>
+<rect x="210" y="28" width="168" height="76" rx="6" class="pick"/>
+<text x="294" y="52" text-anchor="middle" class="step">① 무작위로 40000장</text>
+<text x="294" y="72" text-anchor="middle" class="var">x_augmented</text>
+<text x="294" y="92" text-anchor="middle" class="shape">(40000, 28, 28, 1)</text>
+
+<line x1="382" y1="66" x2="414" y2="66" class="arrow" marker-end="url(#a2)"/>
+
+<!-- ② 변형 -->
+<rect x="420" y="28" width="180" height="76" rx="6" class="aug"/>
+<text x="510" y="52" text-anchor="middle" class="step">② flow로 변형</text>
+<text x="510" y="72" text-anchor="middle" class="var">xy_augmented[0]</text>
+<text x="510" y="92" text-anchor="middle" class="shape">(40000, 28, 28, 1)</text>
+
+<!-- 원본 -->
+<rect x="20" y="146" width="160" height="72" rx="6" class="orig"/>
+<text x="100" y="172" text-anchor="middle" class="step">원본 x_train</text>
+<text x="100" y="196" text-anchor="middle" class="shape">(60000, 28, 28)</text>
+
+<!-- 위로 분기 -->
+<path d="M180 182 H196 V66 H204" class="arrow" marker-end="url(#a2)"/>
+<!-- 아래로 직진 -->
+<path d="M196 182 H618" class="arrow" marker-end="url(#a2)"/>
+<!-- 변형본이 내려와 합류 -->
+<path d="M600 66 H648 V152" class="arrow" marker-end="url(#a2)"/>
+
+<!-- 합치기 -->
+<circle cx="648" cy="182" r="22" fill="#fbfaf8" stroke="#898781" stroke-width="1.6"/>
+<text x="648" y="188" text-anchor="middle" class="step">+</text>
+<text x="648" y="232" text-anchor="middle" class="note">③ concatenate</text>
+
+<line x1="672" y1="182" x2="702" y2="182" class="arrow" marker-end="url(#a2)"/>
+
+<!-- 결과 -->
+<rect x="708" y="146" width="172" height="72" rx="6" class="out"/>
+<text x="794" y="172" text-anchor="middle" class="step">x_train</text>
+<text x="794" y="196" text-anchor="middle" class="shape">(100000, 28, 28, 1)</text>
+
+<text x="100" y="240" text-anchor="middle" class="note">원본은 그대로 남는다</text>
+
+<!-- 하단 -->
+<line x1="20" y1="278" x2="880" y2="278" stroke="#d6d4cf" stroke-width="1"/>
+<text x="20" y="302" class="note">원본을 대체하는 것이 아니라 추가하는 것. 원본과 변형본이 둘 다 있어야 같은 옷이 조금 다르게 생긴 경우를 배운다</text>
+<text x="20" y="324" class="note">y도 같은 순서로 뽑아 같이 붙인다. 셔츠를 5도 돌려도 셔츠이므로 라벨 자체는 변형되지 않음. 테스트 데이터에는 적용하지 않음</text>
+</svg>
