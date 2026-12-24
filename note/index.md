@@ -670,6 +670,8 @@
 - 서버 사양 확인 — `lscpu`(논리 코어 = 소켓 × 코어 × 스레드, 캐시, NUMA)·`free -h`(메모리) — [day41 NPU §6](day41_1030_npu.ipynb)
 - `free`의 available — `buff/cache`는 필요하면 회수되므로 `free`가 작아도 부족한 것이 아님, 실제 여유는 `available` — [day41 NPU §6 cf)](day41_1030_npu.ipynb)
 - Miniconda 설치 — `curl -O`로 스크립트 받아 `bash`로 실행, 라이선스·설치 위치·`conda init`을 물어봄, `source ~/.bashrc` 후 `(base)` 표시 — [day41 NPU §7](day41_1030_npu.ipynb)
+- 채널 약관 동의 — 기본 채널의 약관 동의를 요구하면 `conda create`가 막힘, `conda tos accept --override-channels --channel <채널 주소>`로 채널마다 따로 동의 — [day41 NPU §7 cf)](day41_1030_npu.ipynb)
+- conda 경로가 안 잡힐 때 — PATH에 없어도 전체 경로로 부를 수 있고, `source <설치 경로>/etc/profile.d/conda.sh`는 `~/.bashrc`를 고치지 않고 그 셸에만 적용 — [day41 NPU §7 cf)](day41_1030_npu.ipynb)
 - conda 환경 — `conda create -n <이름> python=<버전>`, `conda env list`로 목록·경로, `conda activate`/`deactivate`, 환경은 설치 경로 아래 `envs/<이름>`에 생김 — [day41 NPU §8](day41_1030_npu.ipynb)
 - 윈도우에서 바로 접속 — `.ssh/config`에 `Host`·`HostName`·`User`·`Port`·`IdentityFile`·`IdentitiesOnly`, 키 권한은 `icacls`로 좁힘, `known_hosts`는 WSL과 따로 — [day41 NPU §9](day41_1030_npu.ipynb)
 - VS Code 원격 폴더 — `Remote - SSH` 확장 + `Ctrl + Shift + P` → `Connect to Host` → `Open Folder`, 적는 경로는 서버 쪽 — [day41 NPU §9 cf)](day41_1030_npu.ipynb)
