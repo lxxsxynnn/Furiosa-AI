@@ -82,12 +82,15 @@ Keras 딥러닝 학습 노트. 날짜별 노트북 한 개 + 그날 실습한 �
 | [day73 토치](day73_1215_torch.ipynb) | 12/15 | torchvision 데이터셋(`MNIST(path, train=True, download=True)`·`[0]`은 `(PIL 이미지, 라벨)`·train과 test를 따로 만듦), 스케일링과 펴기(`.data`·`.targets`·`/255.`·`reshape(-1, 784)`), 층 묶어서 정의(`nn.Sequential`을 클래스 속성으로), 에폭마다 검증(`(y_predict == y_batch).float().mean()`) | `torch/torch16_1_mnist.py` |
 | [day74 토치](day74_1216_torch.ipynb) | 12/16 | transform(`Compose`로 묶어 `transform=`으로 등록·`ToTensor`가 축 순서·자료형·0~1 변환을 한 번에·`Resize`), `nn.Conv2d`(채널 수만 적음·`padding` 기본값 0), `nn.MaxPool2d`(2 × 2에서 하나씩·나머지는 버림), Flatten(`x.view(x.shape[0], -1)`·`nn.Flatten()`·입력 수는 채널 × 세로 × 가로), 모델 구조 확인(`print(model)`·`torchinfo`의 `summary`) | `torch/torch16_2_mnist_transfroms.py` ~ `torch18_summary.py` |
 | [day76 토치](day76_1218_torch.ipynb) | 12/18 | `nn.RNN`(`input_size`는 `input_dim`·`hidden_size`는 `units`·`batch_first` 기본값 `False`·`timesteps`는 인자에 없음·바이어스 두 벌이라 케라스보다 파라미터가 많음), RNN의 반환값(모든 시점의 히든 스테이트와 마지막 시점의 히든 스테이트·`x, _`로 받음), 히든 스테이트 고르기(`x[:, -1, :]`로 마지막만·`reshape`로 모두 이어 붙임·`nn.Linear` 입력 수가 달라짐), 데이터 하나 예측(`(1, 3, 1)`로 맞춤·`model.eval()`과 `torch.no_grad()`를 다시 적음), `view`와 `contiguous`(`view`는 복사하지 않아 저장 순서가 어긋나면 거부·`reshape`는 복사·`batch_first` 출력이 연속적이지 않은 이유), `nn.LSTM`(인자는 `nn.RNN`과 같음·두 번째 반환값만 `(h_n, c_n)`·파라미터 4배) | `torch/torch19_RNN1.py` ~ `torch21_lstm1.py` |
+| [day78 토치](day78_1222_torch.ipynb) | 12/22 | 커스텀 데이터셋(`Dataset` 상속·`__init__`·`__len__`·`__getitem__`·`dataset[2]`가 `__getitem__`을 부름), 텐서로 바꾸는 자리(리스트를 그대로 반환하면 리스트에 싸여 `float64`·`__getitem__`에서 매번 vs `__init__`에서 한 번), MNIST에 적용(`unsqueeze(1)`로 채널 축·`y.long()`·`Resize` 없이 28에서 시작하면 `16 * 1 * 1`) | `torch/torch22_CustomDataset1.py` ~ `torch23_CustomDataset5_Mnist.py` |
+| [day80 토치](day80_1224_torch.ipynb) | 12/24 | 커스텀 데이터셋으로 시계열 자르기(`__getitem__`에서 `x[idx : idx + timesteps]`·`__len__`은 `len(x) - timesteps`·스케일링은 `__init__`에서 한 번), 정답의 모양(출력 `(N, 1)`에 정답 `(N,)`이면 `nn.MSELoss`가 브로드캐스트), 특성 여러 개 넣기(`input_size`를 특성 수로·`nn.Linear` 입력은 `hidden_size` 그대로) | `torch/torch24_netflix.py` |
 
 ## 참조 문서
 
 여러 날에 걸친 내용을 묶은 문서입니다
 
 - [Furiosa NPU 서버](furiosa_server.md) — 서버 사양·conda 환경·패키지 버전·`furiosa-llm serve` 명령 모음 (day41 ~ day57 실습 환경, 11/26 종료)
+- [오픈클로 · 헤르메스를 LangGraph로 묶기](openclaw_langgraph.md) — 양쪽 CLI의 연결 지점과 서브프로세스·게이트웨이 RPC·MCP·프록시 네 가지 방법, 상단 그래프 뼈대
 
 ## 주제별 찾아보기
 

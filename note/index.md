@@ -651,6 +651,12 @@
 - `view`와 `contiguous` — `view`는 저장소를 복사하지 않고 모양만 바꿔 읽어서 저장 순서가 어긋나면 거부함, `reshape`는 그때 복사하고 `contiguous()`는 연속적인 메모리에 복사해 둠 — [day76 토치 §5](day76_1218_torch.ipynb)
 - `batch_first` 출력이 연속적이지 않은 이유 — 시점 우선으로 계산한 결과의 축만 바꿔 내보내기 때문 — [day76 토치 §5](day76_1218_torch.ipynb)
 - `nn.LSTM` — 인자와 첫 번째 반환값은 `nn.RNN`과 같고 두 번째만 `(h_n, c_n)` 튜플, 파라미터는 게이트 4개만큼 4배 — [day76 토치 §6](day76_1218_torch.ipynb)
+- 커스텀 데이터셋 — `Dataset`을 상속해 `__init__`·`__len__`·`__getitem__`을 적음, `DataLoader`가 뒤의 둘을 써서 배치를 만듦 — [day78 토치 §1](day78_1222_torch.ipynb)
+- 텐서로 바꾸는 자리 — 리스트를 그대로 반환하면 배치가 리스트에 싸여 `float64`로 나옴, `__getitem__`에서 꺼낼 때마다 또는 `__init__`에서 한 번에 변환 — [day78 토치 §2](day78_1222_torch.ipynb)
+- 채널 축 끼우기 — `unsqueeze(1)`로 `(N, 28, 28)`을 `(N, 1, 28, 28)`로 만들어 `nn.Conv2d`에 넘김 — [day78 토치 §3](day78_1222_torch.ipynb)
+- 커스텀 데이터셋으로 시계열 자르기 — 미리 잘라 두지 않고 `__getitem__`에서 `x[idx : idx + timesteps]`와 `y[idx + timesteps]`를 꺼냄, `__len__`은 `len(x) - timesteps` — [day80 토치 §1](day80_1224_torch.ipynb)
+- 정답의 모양 — 출력이 `(N, 1)`인데 정답이 `(N,)`이면 `nn.MSELoss`가 브로드캐스트해 `(N, N)`을 만들고 에러 없이 틀린 값이 나옴 — [day80 토치 §1 cf)](day80_1224_torch.ipynb)
+- 특성 여러 개 넣기 — 한 시점에 값이 여럿이면 `input_size`를 그 수로, 뒤의 `nn.Linear` 입력 수는 `hidden_size`라 그대로 — [day80 토치 §2](day80_1224_torch.ipynb)
 - 케라스와 달라지는 자리 — `nn.Linear(입력, 출력)`과 `Dense(출력, input_dim)`의 순서가 반대, `compile` 없이 loss·optimizer를 따로 만들어 훈련 함수에서 씀 — [day62 토치 §6 cf)](day62_1130_torch.ipynb)
 ### WSL·원격 접속
 
